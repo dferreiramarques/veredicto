@@ -14,3 +14,7 @@ npm install && npm test && npm start
 ```
 
 MIT © David Marques / monco.io
+
+## Privacidade
+
+O que fica no dispositivo, o que é enviado e para onde: ver a política. Política de privacidade: <https://veredicto.monco.io/privacy.html>
