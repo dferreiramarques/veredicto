@@ -9,11 +9,12 @@ const B = require('../public/js/monco-barra.js');
 const ID = '11111111-2222-4333-8444-555555555555';
 const pub = (...p) => path.join(__dirname, '..', 'public', ...p);
 
-test('a barra liga sempre à Casca (com projecto e tema) e só ao Veredicto, que tem modo monco', () => {
+test('a barra liga sempre à Casca (com projecto e tema) e só às apps com modo monco', () => {
   const cfg = { cascaUrl: 'https://nimble.monco.io', projecto: ID };
   assert.equal(B.ligacao(cfg, 'casca', 'dark'), 'https://nimble.monco.io/app?projecto=' + ID + '&tema=dark');
   assert.equal(B.ligacao(cfg, 'veredicto', 'light'), 'https://nimble.monco.io/app?ir=veredicto&projecto=' + ID + '&tema=light');
-  assert.equal(B.ligacao(cfg, 'roadmaps', 'dark'), null);
+  assert.equal(B.ligacao(cfg, 'roadmaps', 'dark'), 'https://nimble.monco.io/app?ir=roadmaps&projecto=' + ID + '&tema=dark');
+  assert.equal(B.ligacao(cfg, 'diagramico', 'dark'), null);
   assert.deepEqual(B.APPS.map((a) => a.id), ['diagramico', 'roadmaps', 'taskboards', 'veredicto']);
 });
 
