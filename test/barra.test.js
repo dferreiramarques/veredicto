@@ -14,7 +14,8 @@ test('a barra liga sempre à Casca (com projecto e tema) e só às apps com modo
   assert.equal(B.ligacao(cfg, 'casca', 'dark'), 'https://nimble.monco.io/app?projecto=' + ID + '&tema=dark');
   assert.equal(B.ligacao(cfg, 'veredicto', 'light'), 'https://nimble.monco.io/app?ir=veredicto&projecto=' + ID + '&tema=light');
   assert.equal(B.ligacao(cfg, 'roadmaps', 'dark'), 'https://nimble.monco.io/app?ir=roadmaps&projecto=' + ID + '&tema=dark');
-  assert.equal(B.ligacao(cfg, 'diagramico', 'dark'), null);
+  assert.equal(B.ligacao(cfg, 'diagramico', 'dark'), 'https://nimble.monco.io/app?ir=diagramico&projecto=' + ID + '&tema=dark');
+  assert.equal(B.ligacao(cfg, 'desconhecida', 'dark'), null);
   assert.deepEqual(B.APPS.map((a) => a.id), ['diagramico', 'roadmaps', 'taskboards', 'veredicto']);
 });
 
